@@ -1,3 +1,4 @@
+let scoreElement = document.getElementById('score')
 let canvas = document.getElementById("board");
 let ctx = canvas.getContext("2d");
 ctx.fillStyle = "blue";
@@ -9,6 +10,7 @@ const gridSize = (canvas.height)/cellSize;
 let snake = [{ col: 3, row: 1 }, { col: 2, row: 1 }, { col: 1, row: 1 }];
 let direction = { col: 1, row: 0 }
 let food = { col: 0, row: 0 }
+let score = 0
 
 document.addEventListener("keydown", (event) => {
     if((event.key === 'ArrowUp' || event.code === 'KeyW') && (direction.row !== 1)){
@@ -26,12 +28,16 @@ drawBoard()
 drawSnake(snake, 'red')
 placeFood()
 drawFood()
-setInterval(tick, 300); 
+const timer = setInterval(tick, 300); 
 
 function randomInt(min, max) {
   const minCeiled = Math.ceil(min);
   const maxFloored = Math.floor(max);
   return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled);
+}
+
+function updateScore(newScore){
+    scoreElement.textContent = `Score: ${newScore}`
 }
 
 function drawCell(col, row, color){
@@ -62,8 +68,8 @@ function drawSnake(snake, color){
 function placeFood(){
     let validFood = false
     while(!validFood){
-        let colPos = randomInt(0, 7)
-        let rowPos = randomInt(0, 7)
+        let colPos = randomInt(0, gridSize - 1)
+        let rowPos = randomInt(0, gridSize - 1)
         if (!(snake.some(part => part.col === colPos && part.row === rowPos))) {
             food = {col: colPos, row: rowPos }
             validFood = true
@@ -73,18 +79,31 @@ function placeFood(){
 }
 
 function drawFood(){
-    drawCell(food.col, food.row, 'green')
+    drawCell(food.col, food.row, 'green');
 }
 
 function moveSnake(){
     const newHead = {col: snake[0].col + direction.col, row: snake[0].row + direction.row}
+    if (newHead.col < 0 || newHead.col >= gridSize || newHead.row < 0 || newHead.row >= gridSize){
+        clearInterval(timer);
+        console.log('Out of Bounds, You Lose!');
+        return;
+    } else if (snake.some(part => newHead.col === part.col && newHead.row === part.row)) {
+        clearInterval(timer);
+        console.log('Self collision, you lose!');
+        return;
+    }
     snake.unshift(newHead)
     if (!(newHead.col === food.col && newHead.row === food.row)){
         snake.pop()
     } else {
+        score++
+        updateScore(score)
         placeFood()
     }
 }
+
+
 
 function tick(){
     moveSnake();
