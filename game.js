@@ -13,11 +13,11 @@ let food = { col: 0, row: 0 }
 document.addEventListener("keydown", (event) => {
     if((event.key === 'ArrowUp' || event.code === 'KeyW') && (direction.row !== 1)){
         direction = { col: 0, row: -1 }
-    } else if((event.key === 'ArrowLeft' || event.code === 'KeyA') && (direction.row !== 1)){
+    } else if((event.key === 'ArrowLeft' || event.code === 'KeyA') && (direction.col !== 1)){
         direction = { col: -1, row: 0 }
     } else if((event.key === 'ArrowDown' || event.code === 'KeyS') && (direction.row !== -1)){
         direction = { col: 0, row: 1 }
-    } else if((event.key === 'ArrowRight' || event.code === 'KeyD') && (direction.row !== -1)){
+    } else if((event.key === 'ArrowRight' || event.code === 'KeyD') && (direction.col !== -1)){
         direction = { col: 1, row: 0 }
     }
 })
@@ -60,10 +60,10 @@ function drawSnake(snake, color){
 }
 
 function placeFood(){
-    validFood = false
+    let validFood = false
     while(!validFood){
-        colPos = randomInt(0, 7)
-        rowPos = randomInt(0, 7)
+        let colPos = randomInt(0, 7)
+        let rowPos = randomInt(0, 7)
         if (!(snake.some(part => part.col === colPos && part.row === rowPos))) {
             food = {col: colPos, row: rowPos }
             validFood = true
@@ -79,7 +79,11 @@ function drawFood(){
 function moveSnake(){
     const newHead = {col: snake[0].col + direction.col, row: snake[0].row + direction.row}
     snake.unshift(newHead)
-    snake.pop()
+    if (!(newHead.col === food.col && newHead.row === food.row)){
+        snake.pop()
+    } else {
+        placeFood()
+    }
 }
 
 function tick(){
