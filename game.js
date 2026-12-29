@@ -8,6 +8,7 @@ const gridSize = (canvas.height)/cellSize;
 
 let snake = [{ col: 3, row: 1 }, { col: 2, row: 1 }, { col: 1, row: 1 }];
 let direction = { col: 1, row: 0 }
+let food = { col: 0, row: 0 }
 
 document.addEventListener("keydown", (event) => {
     if((event.key === 'ArrowUp' || event.code === 'KeyW') && (direction.row !== 1)){
@@ -23,7 +24,15 @@ document.addEventListener("keydown", (event) => {
 
 drawBoard()
 drawSnake(snake, 'red')
+placeFood()
+drawFood()
 setInterval(tick, 300); 
+
+function randomInt(min, max) {
+  const minCeiled = Math.ceil(min);
+  const maxFloored = Math.floor(max);
+  return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled);
+}
 
 function drawCell(col, row, color){
     ctx.fillStyle = color
@@ -50,6 +59,23 @@ function drawSnake(snake, color){
     }
 }
 
+function placeFood(){
+    validFood = false
+    while(!validFood){
+        colPos = randomInt(0, 7)
+        rowPos = randomInt(0, 7)
+        if (!(snake.some(part => part.col === colPos && part.row === rowPos))) {
+            food = {col: colPos, row: rowPos }
+            validFood = true
+            break
+        }
+    }
+}
+
+function drawFood(){
+    drawCell(food.col, food.row, 'green')
+}
+
 function moveSnake(){
     const newHead = {col: snake[0].col + direction.col, row: snake[0].row + direction.row}
     snake.unshift(newHead)
@@ -59,5 +85,9 @@ function moveSnake(){
 function tick(){
     moveSnake();
     drawBoard();
-    drawSnake(snake, 'red')
+    drawFood();
+    drawSnake(snake, 'red');
 }
+
+
+
