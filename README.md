@@ -2,6 +2,8 @@
 
 this is a browser rendition of snake, built entirely in **JavaScript**. this was built as an afternoon project, but it was also mostly to learn and practice JS. 
 
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/e7dbe75e-52be-4d82-ad63-1da3d8c33e2f" />
+
 ## how to play
 
 if you'd like to play without installing anything, click [here](https://aryanawati.github.io/snake/)
@@ -30,3 +32,7 @@ npx serve
 ```
 ### 4. open the localhost address it prints, and enjoy!
 Use the arrow keys or WASD to move, and reload the browser tab or hit R to restart the game.
+Use the arrow keys or WASD to move, and reload the browser tab to restart the game.
+
+## hack club ai disclosure
+AI was used in the development of this application to provide guidance and assistance in navigating JavaScript. All code (including syntax) and all ideas are my own.
