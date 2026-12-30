@@ -1,7 +1,6 @@
 let scoreElement = document.getElementById('score')
 let canvas = document.getElementById("board");
 let ctx = canvas.getContext("2d");
-ctx.fillRect(0, 0, 400, 400);
 
 const cellSize = 20;
 const gridSize = (canvas.height)/cellSize;
@@ -22,14 +21,13 @@ document.addEventListener("keydown", (event) => {
         direction = { col: 0, row: 1 }
     } else if((event.key === 'ArrowRight' || event.code === 'KeyD') && (lastMove.col !== -1)){
         direction = { col: 1, row: 0 }
+    } else if (event.code === 'KeyR') {
+        resetGame()
     }
 })
 
-drawBoard()
-drawSnake(snake, 'red')
-placeFood()
-drawFood()
-const timer = setInterval(tick, 120); 
+let timer
+resetGame()
 
 function randomInt(min, max) {
   const minCeiled = Math.ceil(min);
@@ -113,6 +111,22 @@ function moveSnake(){
         updateScoreElement(score)
         placeFood()
     }
+}
+
+function resetGame(){
+    clearInterval(timer)
+    snake = [{ col: 3, row: 1 }, { col: 2, row: 1 }, { col: 1, row: 1 }];
+    direction = { col: 1, row: 0 }
+    food = { col: 0, row: 0 }
+    lastMove = { col: 1, row: 0 };
+    score = 0
+    updateScoreElement(score)
+
+    drawBoard()
+    drawSnake(snake, 'red')
+    placeFood()
+    drawFood()
+    timer = setInterval(tick, 120)
 }
 
 

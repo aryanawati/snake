@@ -6,7 +6,7 @@ this is a browser rendition of snake, built entirely in **JavaScript**. this was
 
 if you'd like to play without installing anything, click [here](https://aryanawati.github.io/snake/)
 
-Use the arrow keys or WASD to move, and reload the browser tab to restart the game
+Use the arrow keys or WASD to move, and reload the browser tab or hit R to restart the game.
 
 otherwise follow the installation instructions below
 
@@ -29,4 +29,4 @@ then, run the following command in the terminal to start a server:
 npx serve
 ```
 ### 4. open the localhost address it prints, and enjoy!
-Use the arrow keys or WASD to move, and reload the browser tab to restart the game.
+Use the arrow keys or WASD to move, and reload the browser tab or hit R to restart the game.
