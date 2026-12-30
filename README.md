@@ -32,3 +32,6 @@ npx serve
 ```
 ### 4. open the localhost address it prints, and enjoy!
 Use the arrow keys or WASD to move, and reload the browser tab to restart the game.
+
+## hack club ai disclosure
+AI was used in the development of this application to provide guidance and assistance in navigating JavaScript. All code (including syntax) and all ideas are my own.
