@@ -4,6 +4,7 @@ let canvas = document.getElementById("board");
 let ctx = canvas.getContext("2d");
 
 const cellSize = 20;
+const snakeSize = 15;
 const gridSize = (canvas.height)/cellSize;
 
 let snake = [{ col: 3, row: 1 }, { col: 2, row: 1 }, { col: 1, row: 1 }];
@@ -58,9 +59,10 @@ function updateHighScore(newScore){
     }
 }
 
-function drawCell(col, row, color){
+function drawCell(col, row, color, size=cellSize){
+    const offset = (cellSize - size) / 2
     ctx.fillStyle = color
-    ctx.fillRect(col * cellSize, row * cellSize, cellSize, cellSize)
+    ctx.fillRect(col * cellSize +  + offset, row * cellSize + offset, size, size)
 }
 
 function drawBoard(){
@@ -68,19 +70,21 @@ function drawBoard(){
         for (let  col=0; col < gridSize; col++){
             let squareColor;
             if ((row + col) % 2 === 0) {
-                squareColor = "black";
+                squareColor = "#1e1e2e";
             } else {
-                squareColor = "white";
+                squareColor = "#232336";
             }
             drawCell(col, row, squareColor)
         }
     }
 }
 
-function drawSnake(snake, color){
+function drawSnake(snake, color="#a6e3a1"){
     for (let i = 0; i < snake.length; i++){
-        drawCell(snake[i].col, snake[i].row, color)
+        ctx.globalAlpha = 1 - 0.7 * (i / (snake.length - 1))
+        drawCell(snake[i].col, snake[i].row, color, snakeSize)
     }
+    ctx.globalAlpha = 1 
 }
 
 function placeFood(){
@@ -97,7 +101,7 @@ function placeFood(){
 }
 
 function drawFood(){
-    drawCell(food.col, food.row, 'green');
+    drawCell(food.col, food.row, "#f38ba8");
 }
 
 function moveSnake(){
