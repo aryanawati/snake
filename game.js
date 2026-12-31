@@ -1,4 +1,5 @@
 let scoreElement = document.getElementById('score')
+let highScoreElement = document.getElementById("highScore")
 let canvas = document.getElementById("board");
 let ctx = canvas.getContext("2d");
 
@@ -10,6 +11,7 @@ let direction = { col: 1, row: 0 }
 let food = { col: 0, row: 0 }
 let lastMove = { col: 1, row: 0 };
 let score = 0
+let highScore = Number(localStorage.getItem("highScore")) // Number turns null into 0, so on first visit it wont show high as null
 
 
 document.addEventListener("keydown", (event) => {
@@ -40,11 +42,20 @@ function updateScoreElement(newScore, gameOver = 0){
     if (gameOver == 0){
         scoreElement.textContent = `Score: ${newScore}`
     } else if (gameOver == 1) {
-        scoreElement.textContent = `Self Collision, You Lose! Final Score: ${score}`
+        scoreElement.textContent = `Self Collision, You Lose! Final Score: ${newScore}`
     } else if (gameOver == 2) {
-        scoreElement.textContent = `Out of Bounds, You Lose! Final Score: ${score}`
+        scoreElement.textContent = `Out of Bounds, You Lose! Final Score: ${newScore}`
     }
-    
+
+    updateHighScore(newScore)
+}
+
+function updateHighScore(newScore){
+    if (newScore > highScore){
+        localStorage.setItem("highScore", newScore)
+        highScore = newScore
+        highScoreElement.textContent = `High Score: ${highScore}`
+    }
 }
 
 function drawCell(col, row, color){
@@ -121,6 +132,8 @@ function resetGame(){
     lastMove = { col: 1, row: 0 };
     score = 0
     updateScoreElement(score)
+    highScoreElement.textContent = `High Score: ${highScore}`
+
 
     drawBoard()
     drawSnake(snake, 'red')
