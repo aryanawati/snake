@@ -10,9 +10,32 @@
     <h1 id="score">Score: 0</h1>
     <h3 id="highScore">High Score: 0</h3>
   <canvas id="board" width="400" height="400"></canvas>
+  <button id="openSettings">Settings</button>
+  <dialog id="settings">
+    <h2>Settings</h2>
+    <label>
+        Speed
+        <select id="speed">
+            <option value="180">Slow</option>
+            <option value="120" selected>Medium</option>
+            <option value="80">Fast</option>
+        </select>
+    </label>
+    <label>
+        Grid
+        <select id="size">
+            <option value="40">Small</option>
+            <option value="25">Medium</option>
+            <option value="20"selected>Large</option>
+        </select>
+    </label>
+    <form method="dialog">
+        <button id="closeSettings">Close</button>
+    </form>
+  </dialog>
   <script src="game.js"></script>
-</body>
-<footer>
+  <footer>
     Made by <a href="https://github.com/aryanawati" target="_blank">aryanawati</a> on GitHub
 </footer>
+</body>
 </html>
